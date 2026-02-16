@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: blink-demo-postgres
+    environment:
+      POSTGRES_USER: blink
+      POSTGRES_PASSWORD: blink
+      POSTGRES_DB: blink_demo
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
